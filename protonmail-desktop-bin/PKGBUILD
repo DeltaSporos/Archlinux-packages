@@ -1,0 +1,20 @@
+# Maintainer: github.com/DeltaSporos
+pkgname=protonmail-desktop-bin
+pkgver=1.8.1
+pkgrel=1
+pkgdesc="ProtonMail Desktop (Beta) - Official Email Client"
+arch=('x86_64')
+url="https://proton.me/mail"
+license=('custom')
+depends=('electron' 'libxss' 'libxtst' 'libnotify' 'nss' 'xdg-utils' 'libx11')
+source=("https://proton.me/download/mail/linux/${pkgver}/ProtonMail-desktop-beta.deb")
+sha256sums=('SKIP') # You may replace with actual sha256 if you want verification
+
+package() {
+  bsdtar -xf "${srcdir}/ProtonMail-desktop-beta.deb" -C "${srcdir}"
+  bsdtar -xf "${srcdir}/data.tar.xz" -C "${pkgdir}"
+
+  # Optional: create symlink to binary
+  install -d "$pkgdir/usr/bin"
+  ln -s /opt/ProtonMail/ProtonMail "$pkgdir/usr/bin/protonmail-desktop"
+}
